@@ -30,7 +30,7 @@ window.I18N = {
     "cover.sub": "Solusi digital yang tepat guna dan terjangkau. Kami wujudkan ide Anda sampai bisnis Anda siap meluncur ke dunia digital.",
     "cover.cta1": "Jelajahi Layanan",
     "cover.cta2": "Hubungi Kami",
-    "cover.hint": "Gunakan <kbd>←</kbd> <kbd>→</kbd> atau geser layar untuk navigasi",
+    "cover.hint": "Gunakan <kbd>←</kbd> <kbd>→</kbd>, scroll, atau geser layar untuk navigasi",
 
     /* About */
     "about.eyebrow": "Tentang Kami",
@@ -216,7 +216,7 @@ window.I18N = {
     "cover.sub": "Practical, affordable digital solutions. We turn your ideas into reality until your business is ready to launch into the digital world.",
     "cover.cta1": "Explore Services",
     "cover.cta2": "Contact Us",
-    "cover.hint": "Use <kbd>←</kbd> <kbd>→</kbd> or swipe to navigate",
+    "cover.hint": "Use <kbd>←</kbd> <kbd>→</kbd>, scroll, or swipe to navigate",
 
     "about.eyebrow": "About Us",
     "about.title": "<span class=\"grad-text\">Wise</span> technology for growing businesses",

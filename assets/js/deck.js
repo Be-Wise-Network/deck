@@ -130,6 +130,51 @@
     if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) dx < 0 ? next() : prev();
   }, { passive: true });
 
+  /* Scroll mouse / trackpad */
+  const WHEEL_THRESHOLD = 40;   // akumulasi delta minimal sebelum pindah slide
+  const WHEEL_MIN_LOCK = 700;   // jeda minimal antar perpindahan (ms)
+  const WHEEL_IDLE = 220;       // gesture dianggap selesai jika tidak ada event selama ini (ms)
+  const wheel = { acc: 0, last: 0, lockedAt: 0, locked: false, scrolledContent: false };
+
+  document.addEventListener("wheel", (e) => {
+    if (e.ctrlKey || !$("#overview").hidden) return; // ctrl+scroll = zoom browser
+    const now = performance.now();
+    const vertical = Math.abs(e.deltaY) >= Math.abs(e.deltaX);
+    let delta = vertical ? e.deltaY : e.deltaX;
+    if (e.deltaMode === 1) delta *= 16;          // satuan baris (Firefox)
+    else if (e.deltaMode === 2) delta *= 400;    // satuan halaman
+
+    // Satu "gesture" = rangkaian event tanpa jeda > WHEEL_IDLE (termasuk inersia trackpad)
+    const newGesture = now - wheel.last > WHEEL_IDLE;
+    wheel.last = now;
+    if (newGesture) { wheel.acc = 0; wheel.scrolledContent = false; }
+
+    // Setelah pindah slide, abaikan sisa gesture yang sama
+    if (wheel.locked) {
+      if (!newGesture || now - wheel.lockedAt < WHEEL_MIN_LOCK) { e.preventDefault(); return; }
+      wheel.locked = false;
+    }
+
+    // Slide dengan konten panjang: scroll isinya dulu.
+    // Pindah slide hanya dengan gesture baru setelah sampai di ujung atas/bawah.
+    const s = slides[current];
+    if (vertical && s.scrollHeight > s.clientHeight + 4) {
+      const atTop = s.scrollTop <= 1;
+      const atBottom = s.scrollTop + s.clientHeight >= s.scrollHeight - 2;
+      if ((delta > 0 && !atBottom) || (delta < 0 && !atTop)) { wheel.scrolledContent = true; return; }
+      if (wheel.scrolledContent) { e.preventDefault(); return; }
+    }
+
+    e.preventDefault();
+    wheel.acc += delta;
+    if (Math.abs(wheel.acc) < WHEEL_THRESHOLD) return;
+
+    const before = current;
+    wheel.acc > 0 ? next() : prev();
+    wheel.acc = 0;
+    if (current !== before) { wheel.locked = true; wheel.lockedAt = now; }
+  }, { passive: false });
+
   /* Hash / deep link */
   function slideFromHash() {
     const m = location.hash.match(/slide-(\d+)/);

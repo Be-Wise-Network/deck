@@ -35,7 +35,7 @@ Lalu di GitHub: **Settings → Pages → Build and deployment → Source: Deploy
 
 | Aksi | Tombol |
 |---|---|
-| Slide berikut / sebelumnya | `→` `←`, `Spasi`, `PageDown/Up`, geser (swipe), tombol bawah |
+| Slide berikut / sebelumnya | `→` `←`, `Spasi`, `PageDown/Up`, scroll mouse/trackpad, geser (swipe), tombol bawah |
 | Awal / akhir | `Home` / `End` |
 | Ringkasan semua slide | `O` (tutup `Esc`) |
 | Layar penuh | `F` |
